@@ -1,0 +1,3 @@
+# Research limitations and handoff
+InspectIQ was evaluated only on the bottle category and has not established generalization to other objects, production cameras or diverse factory lighting. Qualitative anomaly overlays have not been validated as pixel-level segmentation masks. No certified industrial safety or quality claim is made.
+MVTec AD images are subject to CC BY-NC-SA 4.0; this demo does not distribute images or model weights. See https://www.mvtec.com/research-teaching/datasets/mvtec-ad for the dataset attribution. For production, a new validated dataset, independent calibration, authentication, access control, monitoring and real operating-cost analysis would be necessary.

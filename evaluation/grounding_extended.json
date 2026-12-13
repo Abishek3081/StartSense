@@ -1,0 +1,105 @@
+[
+  {
+    "id": "e01",
+    "question": "What image dimensions does the encoder expect after preprocessing?",
+    "expected_status": "answered",
+    "expected_answer": "224 by 224 pixels",
+    "relevant_sources": [
+      "model_pipeline.md"
+    ]
+  },
+  {
+    "id": "e02",
+    "question": "How many sampled reference patch vectors can the patch method retain?",
+    "expected_status": "answered",
+    "expected_answer": "Up to 4096 normalized reference patch vectors",
+    "relevant_sources": [
+      "model_pipeline.md"
+    ]
+  },
+  {
+    "id": "e03",
+    "question": "Is the feature extractor fine-tuned using labeled defect examples?",
+    "expected_status": "answered",
+    "expected_answer": "No, frozen pretrained ResNet-18, rather than trained on defect labels",
+    "relevant_sources": [
+      "model_pipeline.md"
+    ]
+  },
+  {
+    "id": "e04",
+    "question": "What happens when the inference API receives a request with a missing model file?",
+    "expected_status": "answered",
+    "expected_answer": "HTTP 503",
+    "relevant_sources": [
+      "api_contract.md"
+    ]
+  },
+  {
+    "id": "e05",
+    "question": "Does the inspection service retain the original uploaded images?",
+    "expected_status": "answered",
+    "expected_answer": "No; uploaded images themselves are not retained by the API",
+    "relevant_sources": [
+      "storage_testing.md"
+    ]
+  },
+  {
+    "id": "e06",
+    "question": "Which two files must I copy from the persistent Drive run folder into artifacts?",
+    "expected_status": "answered",
+    "expected_answer": "model_bundle.pt and report.json",
+    "relevant_sources": [
+      "local_setup.md"
+    ]
+  },
+  {
+    "id": "e07",
+    "question": "Did the global-feature baseline fail to detect any defective test images, and if so how many?",
+    "expected_status": "answered",
+    "expected_answer": "Yes, one defective test image",
+    "relevant_sources": [
+      "benchmark.md"
+    ]
+  },
+  {
+    "id": "e08",
+    "question": "What does the reported 9.24 ms timing measure, and does it include the network?",
+    "expected_status": "answered",
+    "expected_answer": "Median preprocessing and inference latency on a warmed Tesla T4; excludes network (also disk, UI and cold start)",
+    "relevant_sources": [
+      "benchmark.md"
+    ]
+  },
+  {
+    "id": "e09",
+    "question": "Which library provides the API, and how are inspection records persisted?",
+    "expected_status": "answered",
+    "expected_answer": "FastAPI and SQLite",
+    "relevant_sources": [
+      "api_contract.md",
+      "storage_testing.md"
+    ]
+  },
+  {
+    "id": "e10",
+    "question": "Who is the named engineer responsible for approving a production deployment?",
+    "expected_status": "insufficient_evidence",
+    "expected_answer": "No named engineer or approval owner is documented",
+    "relevant_sources": []
+  },
+  {
+    "id": "e11",
+    "question": "How many milliseconds does median inference take on an Intel Core i5-1240P laptop?",
+    "expected_status": "insufficient_evidence",
+    "expected_answer": "No benchmark for that processor is documented",
+    "relevant_sources": []
+  },
+  {
+    "id": "e12",
+    "question": "Which cloud region hosts InspectIQ's live production API?",
+    "expected_status": "insufficient_evidence",
+    "expected_answer": "No live production deployment or cloud region is documented; API is local-only",
+    "relevant_sources": []
+  }
+]

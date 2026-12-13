@@ -1,0 +1,17 @@
+[
+ {"id":"q01","question":"What business task is this project designed for?","relevant_sources":["project_overview.md"]},
+ {"id":"q02","question":"Does inference require a GPU or can it run on a laptop?","relevant_sources":["project_overview.md","api_contract.md"]},
+ {"id":"q03","question":"How is the reference bank produced from the intermediate representation?","relevant_sources":["model_pipeline.md"]},
+ {"id":"q04","question":"What rule determines the decision cutoff without using defective examples?","relevant_sources":["model_pipeline.md"]},
+ {"id":"q05","question":"How many healthy examples were incorrectly rejected during evaluation?","relevant_sources":["benchmark.md"]},
+ {"id":"q06","question":"What was the median runtime recorded on a Tesla T4?","relevant_sources":["benchmark.md"]},
+ {"id":"q07","question":"Which route provides the status of the model before prediction?","relevant_sources":["api_contract.md"]},
+ {"id":"q08","question":"What happens if an uploaded file exceeds the maximum payload size?","relevant_sources":["api_contract.md"]},
+ {"id":"q09","question":"Where should downloaded artifacts be copied after the Colab run?","relevant_sources":["local_setup.md"]},
+ {"id":"q10","question":"How do we launch the container with its external model directory?","relevant_sources":["local_setup.md"]},
+ {"id":"q11","question":"Can inspection records be downloaded as a spreadsheet-compatible file?","relevant_sources":["storage_testing.md"]},
+ {"id":"q12","question":"What change resolved the Windows database locking issue?","relevant_sources":["storage_testing.md"]},
+ {"id":"q13","question":"Does the localization overlay have validated pixel-level precision?","relevant_sources":["limitations.md"]},
+ {"id":"q14","question":"Can the bottle benchmark establish reliability on different products and cameras?","relevant_sources":["limitations.md"]},
+ {"id":"q15","question":"Which method performed better in F1 and how many extra defects did it detect?","relevant_sources":["benchmark.md"]}
+]

@@ -1,0 +1,4 @@
+# Local setup and deployment
+Python 3.13 was used on Windows. Create a virtual environment and install CPU PyTorch and torchvision from the official CPU wheel index, then install requirements.txt, requirements-dashboard.txt and requirements-api.txt.
+Run the Colab benchmark notebook and copy model_bundle.pt and report.json from the corresponding persistent Drive run folder into artifacts. Optionally copy confusion_matrices.png. To launch the UI use python -m streamlit run app.py. To launch the API use python -m uvicorn api:app --host 127.0.0.1 --port 8000.
+Build the Docker image with docker build -t inspectiq-api . and mount the host artifacts directory at /app/artifacts. The verified container bound host port 8001 to container port 8000. The model and database stay outside the image. Both normal and anomalous sample requests succeeded inside the Docker container.

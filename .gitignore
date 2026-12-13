@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.bak
+.env
+.env.*
+.index/
+reports/
+private_corpus/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pt
+*.safetensors
+.streamlit/secrets.toml

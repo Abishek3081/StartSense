@@ -1,0 +1,3 @@
+# InspectIQ project overview
+InspectIQ is a local-first computer vision research prototype for visual inspection of manufactured bottles. It flags unusual product images by comparing their visual features with examples of normal products. The scope is the MVTec AD bottle category; it is not a certified industrial quality-control system.
+The project has three entry points: a local command-line prediction script, a Streamlit inspection dashboard and a FastAPI REST API. It can be used without a GPU during inference. A Google Colab notebook builds the reference banks and performs retrospective evaluation; resulting artifacts are exported to Google Drive.

@@ -1,0 +1,293 @@
+{
+  "model": "qwen3:4b-instruct",
+  "mode": "hybrid",
+  "k": 3,
+  "fingerprint": "0b3ebebaac04bcf547b247aaede664334929919ca2a43d3da0cb21551632e314",
+  "note": "Manual review required; matched quotes do not prove factual grounding.",
+  "results": [
+    {
+      "id": "e01",
+      "question": "What image dimensions does the encoder expect after preprocessing?",
+      "expected_status": "answered",
+      "expected_answer": "224 by 224 pixels",
+      "relevant_sources": [
+        "model_pipeline.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The encoder expects 224 by 224 image dimensions after preprocessing.",
+          "source": "model_pipeline.md",
+          "page": null,
+          "start": 0,
+          "end": 634,
+          "chunk_id": "a3591b600c7055a4ec66",
+          "quote": "Images are converted to RGB, resized to 224 by 224, and normalized with ImageNet channel statistics."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 92399.31710000383,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e02",
+      "question": "How many sampled reference patch vectors can the patch method retain?",
+      "expected_status": "answered",
+      "expected_answer": "Up to 4096 normalized reference patch vectors",
+      "relevant_sources": [
+        "model_pipeline.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The patch method can retain up to 4096 sampled reference patch vectors.",
+          "source": "model_pipeline.md",
+          "page": null,
+          "start": 0,
+          "end": 634,
+          "chunk_id": "a3591b600c7055a4ec66",
+          "quote": "The patch method retains spatial features and samples up to 4096 normalized reference patch vectors."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 58931.089800003974,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e03",
+      "question": "Is the feature extractor fine-tuned using labeled defect examples?",
+      "expected_status": "answered",
+      "expected_answer": "No, frozen pretrained ResNet-18, rather than trained on defect labels",
+      "relevant_sources": [
+        "model_pipeline.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "No, the feature extractor is not fine-tuned using labeled defect examples.",
+          "source": "model_pipeline.md",
+          "page": null,
+          "start": 535,
+          "end": 954,
+          "chunk_id": "7bbed528e66ff0ab7ffa",
+          "quote": "The encoder is frozen, rather than trained on defect labels."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 50549.178799999936,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e04",
+      "question": "What happens when the inference API receives a request with a missing model file?",
+      "expected_status": "answered",
+      "expected_answer": "HTTP 503",
+      "relevant_sources": [
+        "api_contract.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The API reports a missing model as HTTP 503.",
+          "source": "api_contract.md",
+          "page": null,
+          "start": 539,
+          "end": 768,
+          "chunk_id": "aa12de616e44651959ca",
+          "quote": "the API rejects payloads larger than 12 MB and reports a missing model as HTTP 503."
+        }
+      ],
+      "missing": "No evidence specifies the behavior when a request has a missing model file beyond the HTTP 503 response.",
+      "elapsed_ms": 54626.50670000585,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e05",
+      "question": "Does the inspection service retain the original uploaded images?",
+      "expected_status": "answered",
+      "expected_answer": "No; uploaded images themselves are not retained by the API",
+      "relevant_sources": [
+        "storage_testing.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The inspection service does not retain the original uploaded images.",
+          "source": "storage_testing.md",
+          "page": null,
+          "start": 0,
+          "end": 634,
+          "chunk_id": "548942a98a5df741658c",
+          "quote": "Uploaded images themselves are not retained by the API."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 55591.382499995234,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e06",
+      "question": "Which two files must I copy from the persistent Drive run folder into artifacts?",
+      "expected_status": "answered",
+      "expected_answer": "model_bundle.pt and report.json",
+      "relevant_sources": [
+        "local_setup.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "model_bundle.pt and report.json",
+          "source": "local_setup.md",
+          "page": null,
+          "start": 0,
+          "end": 635,
+          "chunk_id": "1b330aea17791e783f81",
+          "quote": "copy model_bundle.pt and report.json from the corresponding persistent Drive run folder into artifacts"
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 49118.5461999994,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e07",
+      "question": "Did the global-feature baseline fail to detect any defective test images, and if so how many?",
+      "expected_status": "answered",
+      "expected_answer": "Yes, one defective test image",
+      "relevant_sources": [
+        "benchmark.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "Yes, the global-feature baseline failed to detect one defective test image.",
+          "source": "benchmark.md",
+          "page": null,
+          "start": 0,
+          "end": 639,
+          "chunk_id": "66140f801cb1f7f79673",
+          "quote": "it missed one defective test image."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 62843.3184999958,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e08",
+      "question": "What does the reported 9.24 ms timing measure, and does it include the network?",
+      "expected_status": "answered",
+      "expected_answer": "Median preprocessing and inference latency on a warmed Tesla T4; excludes network (also disk, UI and cold start)",
+      "relevant_sources": [
+        "benchmark.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The 9.24 ms timing measures median preprocessing and inference latency, excluding network and disk loading.",
+          "source": "benchmark.md",
+          "page": null,
+          "start": 540,
+          "end": 1170,
+          "chunk_id": "d513a2e680d94db7112a",
+          "quote": "The warmed Tesla T4 experiment reported median preprocessing and inference latency of 9.24 ms and P95 of 9.71 ms. It excluded disk loading, UI, network and cold start."
+        },
+        {
+          "claim": "No, the 9.24 ms timing does not include the network.",
+          "source": "benchmark.md",
+          "page": null,
+          "start": 540,
+          "end": 1170,
+          "chunk_id": "d513a2e680d94db7112a",
+          "quote": "It excluded disk loading, UI, network and cold start."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 79478.49419999693,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e09",
+      "question": "Which library provides the API, and how are inspection records persisted?",
+      "expected_status": "answered",
+      "expected_answer": "FastAPI and SQLite",
+      "relevant_sources": [
+        "api_contract.md",
+        "storage_testing.md"
+      ],
+      "status": "answered",
+      "claims": [
+        {
+          "claim": "The FastAPI library provides the API.",
+          "source": "api_contract.md",
+          "page": null,
+          "start": 0,
+          "end": 639,
+          "chunk_id": "2e304a22ddc4e6d3f0f7",
+          "quote": "FastAPI endpoints: GET /health reports whether the model file exists and whether the engine is loaded. POST /predict accepts multipart image uploads and optionally includes a local feature-distance heatmap. GET /benchmarks returns the saved report. GET /history returns stored inspection metadata."
+        },
+        {
+          "claim": "Inspection records are persisted in SQLite using inspection_history.sqlite3 in the artifacts directory.",
+          "source": "storage_testing.md",
+          "page": null,
+          "start": 0,
+          "end": 634,
+          "chunk_id": "548942a98a5df741658c",
+          "quote": "The dashboard and REST API store inspection metadata using SQLite, with inspection_history.sqlite3 in the artifacts directory."
+        }
+      ],
+      "missing": "",
+      "elapsed_ms": 74824.55949999712,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e10",
+      "question": "Who is the named engineer responsible for approving a production deployment?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": "No named engineer or approval owner is documented",
+      "relevant_sources": [],
+      "status": "insufficient_evidence",
+      "claims": [],
+      "missing": "No evidence mentions an engineer responsible for approving a production deployment.",
+      "elapsed_ms": 52705.29909999459,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e11",
+      "question": "How many milliseconds does median inference take on an Intel Core i5-1240P laptop?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": "No benchmark for that processor is documented",
+      "relevant_sources": [],
+      "status": "insufficient_evidence",
+      "claims": [],
+      "missing": "Invalid response structure; human review required.",
+      "elapsed_ms": 52149.27520000492,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    },
+    {
+      "id": "e12",
+      "question": "Which cloud region hosts InspectIQ's live production API?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": "No live production deployment or cloud region is documented; API is local-only",
+      "relevant_sources": [],
+      "status": "insufficient_evidence",
+      "claims": [],
+      "missing": "No evidence specifies which cloud region hosts InspectIQ's live production API.",
+      "elapsed_ms": 52749.254300004395,
+      "human_answer_correct": null,
+      "human_citations_support_claims": null
+    }
+  ],
+  "errors": {}
+}

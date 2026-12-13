@@ -1,0 +1,4 @@
+# Model pipeline
+InspectIQ uses a frozen pretrained ResNet-18 encoder. Images are converted to RGB, resized to 224 by 224, and normalized with ImageNet channel statistics. The global baseline averages intermediate feature maps over spatial locations and compares the resulting normalized vector with normal references.
+The patch method retains spatial features and samples up to 4096 normalized reference patch vectors. It compares query patches against the normal memory bank by nearest-neighbor cosine distance. High local distances indicate unusual features; a distance map can be rendered as a qualitative overlay. The approach is simplified patch memory and is not a full PatchCore implementation.
+Thresholds are calibrated using the 95th percentile of anomaly scores from normal validation images. The encoder is frozen, rather than trained on defect labels. The saved model bundle includes encoder weights, feature banks and calibrated thresholds.

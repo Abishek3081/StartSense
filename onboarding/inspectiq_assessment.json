@@ -1,0 +1,138 @@
+[
+  {
+    "id": "a01",
+    "topic": "Scope",
+    "roles": [
+      "ml-engineer",
+      "backend-engineer",
+      "qa-engineer"
+    ],
+    "question": "What object category was evaluated?",
+    "options": [
+      "All manufactured objects",
+      "MVTec AD bottles",
+      "Road scenes"
+    ],
+    "answer": "B",
+    "source": "project_overview.md",
+    "quote": "The scope is the MVTec AD bottle category; it is not a certified industrial quality-control system."
+  },
+  {
+    "id": "a02",
+    "topic": "Calibration",
+    "roles": [
+      "ml-engineer",
+      "qa-engineer"
+    ],
+    "question": "How is the threshold calibrated?",
+    "options": [
+      "95th percentile of normal validation anomaly scores",
+      "Average of all defective test images",
+      "Maximum test score"
+    ],
+    "answer": "A",
+    "source": "model_pipeline.md",
+    "quote": "Thresholds are calibrated using the 95th percentile of anomaly scores from normal validation images."
+  },
+  {
+    "id": "a03",
+    "topic": "Model design",
+    "roles": [
+      "ml-engineer"
+    ],
+    "question": "What encoder is used?",
+    "options": [
+      "Trained YOLO detector",
+      "Random forest",
+      "Frozen pretrained ResNet-18"
+    ],
+    "answer": "C",
+    "source": "model_pipeline.md",
+    "quote": "InspectIQ uses a frozen pretrained ResNet-18 encoder."
+  },
+  {
+    "id": "a04",
+    "topic": "Benchmark",
+    "roles": [
+      "ml-engineer",
+      "qa-engineer"
+    ],
+    "question": "How many false positives did the patch benchmark report?",
+    "options": [
+      "0",
+      "3",
+      "17"
+    ],
+    "answer": "B",
+    "source": "benchmark.md",
+    "quote": "Confusion counts were 17 true negatives, 3 false positives, 0 false negatives and 63 true positives."
+  },
+  {
+    "id": "a05",
+    "topic": "API contract",
+    "roles": [
+      "backend-engineer",
+      "qa-engineer"
+    ],
+    "question": "Which endpoint returns inspection metadata?",
+    "options": [
+      "GET /history",
+      "POST /predict",
+      "GET /health"
+    ],
+    "answer": "A",
+    "source": "api_contract.md",
+    "quote": "GET /history returns stored inspection metadata."
+  },
+  {
+    "id": "a06",
+    "topic": "Persistence",
+    "roles": [
+      "backend-engineer"
+    ],
+    "question": "Which database stores inspection metadata?",
+    "options": [
+      "PostgreSQL",
+      "MongoDB",
+      "SQLite"
+    ],
+    "answer": "C",
+    "source": "storage_testing.md",
+    "quote": "The dashboard and REST API store inspection metadata using SQLite, with inspection_history.sqlite3 in the artifacts directory."
+  },
+  {
+    "id": "a07",
+    "topic": "Security",
+    "roles": [
+      "backend-engineer",
+      "qa-engineer"
+    ],
+    "question": "Can the existing unauthenticated API be exposed publicly?",
+    "options": [
+      "Yes, HTTPS alone is sufficient",
+      "No, it must be used locally",
+      "Yes, only the benchmark route"
+    ],
+    "answer": "B",
+    "source": "api_contract.md",
+    "quote": "The API is unauthenticated and must be used locally, not exposed publicly."
+  },
+  {
+    "id": "a08",
+    "topic": "Limitations",
+    "roles": [
+      "ml-engineer",
+      "backend-engineer",
+      "qa-engineer"
+    ],
+    "question": "Has generalization to diverse factory lighting been established?",
+    "options": [
+      "No",
+      "Yes",
+      "Only for all metal surfaces"
+    ],
+    "answer": "A",
+    "source": "limitations.md",
+    "quote": "InspectIQ was evaluated only on the bottle category and has not established generalization to other objects, production cameras or diverse factory lighting."
+  }
+]
